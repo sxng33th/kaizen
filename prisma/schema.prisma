@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model UserProfile {
+  id            String   @id @default("local")
+  name          String   @default("User")
+  age           Int      @default(25)
+  sex           String   @default("male")           // male | female
+  weight        Float    @default(70)               // kg
+  height        Float    @default(175)              // cm
+  activityLevel String   @default("moderate")       // sedentary | light | moderate | active | very_active
+  goal          String   @default("maintain")       // lose_weight | maintain | build_muscle | eat_healthier
+  restrictions  String   @default("[]")             // JSON array: ["vegan","gluten-free",...]
+  region        String   @default("International")  // e.g. Indian, Mediterranean, American
+  budgetMode    String   @default("medium")         // budget | medium | premium
+  favMeals      String   @default("[]")             // JSON: ["Oatmeal","Grilled Salmon"]
+  tdee          Float    @default(2000)             // auto-calculated
+  targetMacros  String   @default("{}")             // JSON: { calories, protein_g, carbs_g, fat_g, fiber_g }
+  updatedAt     DateTime @updatedAt
+}
+
+model Recipe {
+  id          String      @id @default(cuid())
+  name        String
+  description String?
+  servings    Int         @default(1)
+  prepTime    Int         @default(0) // minutes
+  cookTime    Int         @default(0) // minutes
+  ingredients String      @default("[]") // JSON: [{ name, amount, unit }]
+  steps       String      @default("[]") // JSON: [string]
+  macros      String      @default("{}") // JSON: { calories, protein, carbs, fat, fiber }
+  micros      String      @default("{}") // JSON: { vitamin_c_mg, iron_mg, ... }
+  tags        String      @default("[]") // JSON array
+  source      String      @default("ai-generated")
+  journalPath String?
+  embedding   Bytes? // Gemini text-embedding-004 (768-dim float32)
+  mealEntries MealEntry[]
+  foodLogs    FoodLog[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model MealPlan {
+  id             String      @id @default(cuid())
+  weekLabel      String      @unique // "2026-W18"
+  weekStart      DateTime
+  groceryList    String      @default("[]") // JSON: [{ ingredient, amount, unit, category, checked, estimatedPrice }]
+  weeklyMacros   String      @default("{}") // JSON: aggregated totals
+  estimatedCost  Float?                     // weekly budget estimate (sum of grocery estimatedPrice)
+  budgetMode     String      @default("medium") // budget | medium | premium
+  aiModel        String?
+  promptVersion  String?
+  journalPath    String?
+  status         String      @default("active") // draft | active | archived
+  meals          MealEntry[]
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model MealEntry {
+  id       String   @id @default(cuid())
+  planId   String
+  plan     MealPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  recipeId String?
+  recipe   Recipe?  @relation(fields: [recipeId], references: [id])
+  day      String // Mon | Tue | Wed | Thu | Fri | Sat | Sun
+  mealType String // breakfast | lunch | dinner | snack
+  name     String
+  calories Float
+  macros   String   @default("{}") // JSON
+}
+
+model FoodLog {
+  id        String    @id @default(cuid())
+  date      DateTime
+  mealType  String // breakfast | lunch | dinner | snack
+  recipeId  String?
+  recipe    Recipe?   @relation(fields: [recipeId], references: [id])
+  freeform  String?
+  calories  Float?
+  macros    String?   // JSON
+  micros    String?   // JSON
+  mood      String?   // energized | good | neutral | tired | poor
+  notes     String?
+  createdAt DateTime  @default(now())
+}
+
+model SearchIndex {
+  id        String   @id @default(cuid())
+  docPath   String   @unique // path relative to data/journal/
+  content   String // full text for FTS
+  embedding Bytes // Gemini embedding
+  docType   String // meal-plan | recipe | insight | log
+  metadata  String   @default("{}") // JSON: title, week, tags, etc.
+  updatedAt DateTime @updatedAt
+}

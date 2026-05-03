@@ -1,0 +1,179 @@
+.setupGrid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .setupGrid { grid-template-columns: 1fr; }
+  .previewSticky { position: static; }
+}
+
+.formCol { display: flex; flex-direction: column; gap: 16px; }
+.previewCol {}
+.previewSticky { position: sticky; top: 24px; }
+.formSection { display: flex; flex-direction: column; gap: 14px; }
+
+/* ─── Activity Cards ─────────────────────────────────────────────────────────── */
+.activityGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 700px) {
+  .activityGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.activityCard {
+  padding: 12px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+}
+
+.activityCard:hover {
+  border-color: var(--border-strong);
+}
+
+.activityCardActive {
+  background: var(--accent-dim);
+  border-color: var(--accent) !important;
+}
+
+.activityLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.activityCardActive .activityLabel { color: var(--accent); }
+
+.activityDesc {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* ─── Goal Cards ─────────────────────────────────────────────────────────────── */
+.goalGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .goalGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+.goalCard {
+  padding: 16px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.goalCard:hover { border-color: var(--border-strong); }
+
+.goalCardActive {
+  background: var(--accent-dim);
+  border-color: var(--accent) !important;
+}
+
+.goalIcon { font-size: 22px; margin-bottom: 2px; }
+
+.goalLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.goalCardActive .goalLabel { color: var(--accent); }
+
+.goalDesc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ─── TDEE Display ─────────────────────────────────────────────────────────── */
+.tdeeDisplay {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.tdeeLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.tdeeValue {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.tdeeUnit {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* ─── Macro Targets ────────────────────────────────────────────────────────── */
+.macroTargets { display: flex; flex-direction: column; gap: 12px; }
+
+.macroTarget {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.macroTargetDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.macroTargetInfo {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.macroTargetLabel {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.macroTargetValue {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.formulaNote {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
